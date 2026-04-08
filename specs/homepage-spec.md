@@ -1,5 +1,5 @@
 # Uraan AI — Homepage Specification
-**Version 1.0 — April 2026**
+**Version 2.0 — April 2026**
 *specs/homepage-spec.md*
 
 ---
@@ -9,20 +9,28 @@
 **Route:** /
 **File:** src/app/page.tsx
 **Mode:** Light — Tactical Linen base (#F0F2F0)
-**Job:** Make any visitor — investor, procurement officer, government
-client, or press — immediately understand that Uraan AI is a serious,
-full-stack defense technology company. Not a drone startup. Not a
-software vendor. A systems company.
+
+**Job:** Immediately communicate what Uraan AI is as a company.
+Sell the company — not any specific product. Show the breadth of
+what we build, who we serve, and why we exist. ENGAGE and other
+products live on /products. This page is the company's front door.
+
+**Reference: how comparable companies structure their homepage:**
+- Anduril — mission statement up front, capability areas,
+  cinematic weight, no product deep-dive
+- Palantir — what we do, who we serve, impact. Restrained, authoritative.
+- Elbit Systems — capability pillars, company breadth, then products
+- Leonardo — "we are a global high-tech company" framing first
 
 **Page sections (in order):**
 1. Navigation
 2. Hero
-3. Positioning Statement
-4. ENGAGE Platform Preview
-5. Stats Bar
-6. Capabilities Strip
-7. Client Verticals
-8. Competitive Positioning
+3. Mission Statement
+4. What We Build — 4 capability pillars
+5. Who We Serve — sector strip
+6. Geographic Reach
+7. Research Foundation callout
+8. Company Capability Stats
 9. CTA Block
 10. Footer
 
@@ -35,21 +43,22 @@ software vendor. A systems company.
 
 **Content:**
 ```
-Left:   [Eagle SVG monogram] + "Uraan AI" wordmark (Space Grotesk 800)
-Center: Products  Capabilities  Verticals  Technology  Investors
-Right:  [Contact] button (primary)
+Left:    [Eagle SVG] + "Uraan AI" (Space Grotesk 800)
+Center:  Products  Hardware  Capabilities  Verticals
+         Research  About  Investors
+Right:   [Contact] button (primary)
 ```
 
 **Behaviour:**
-- Default state: transparent background, Slate Navy `#0F1623` logo and links
-- After scrolling 80px: frosted linen background
-  `rgba(240,242,240,0.92)` + `backdrop-filter: blur(12px)`
+- Default: transparent bg, Slate Navy `#0F1623` links
+- After 80px scroll: `rgba(240,242,240,0.92)` frosted linen
+  + `backdrop-filter: blur(12px)`
   + `border-bottom: 1px solid rgba(216,220,216,0.6)`
-- Active page link: `border-bottom: 2px solid #C8D8E8` (Arctic White)
-- "Contact" button: primary dark style — bg `#0F1623`, text `#F0F2F0`
-- Mobile: hamburger → full-screen Slate Navy overlay
+- Active link: `border-bottom: 2px solid #C8D8E8`
+- Contact button: bg `#0F1623`, text `#F0F2F0`
+- Mobile: hamburger → Slate Navy full-screen overlay
 
-**Animation:** Nav fades in on page load (opacity 0→1, 400ms, delay 100ms)
+**Animation:** Nav fades in on load (opacity 0→1, 400ms, delay 100ms)
 
 ---
 
@@ -61,82 +70,82 @@ Right:  [Contact] button (primary)
 
 **Layout:**
 ```
-[Full viewport — dark overlay on background]
-  [Content — bottom 40% of viewport, left-aligned, max 720px]
-    LABEL
-    HEADLINE (Display — 72px Space Grotesk 800)
+[Full viewport — dark overlay on background image]
+  [Content — bottom 40% viewport, left-aligned, max 720px]
+    EYEBROW
+    HEADLINE
     BODY
     CTA ROW
     SCROLL INDICATOR
   [/Content]
-[/Full viewport]
+[/Viewport]
 ```
 
 **Background:**
-- Dark abstract aerial / satellite imagery (desaturated, cool-shifted)
-- Overlay: `linear-gradient(to top, rgba(15,22,35,0.85) 0%,
-  rgba(15,22,35,0.4) 60%, rgba(15,22,35,0.2) 100%)`
-- Subtle noise texture overlay at 4% opacity
+- Dark abstract aerial / satellite imagery
+  (desaturated, cool-shifted — no identifiable locations)
+- Overlay: `linear-gradient(to top,
+  rgba(15,22,35,0.88) 0%,
+  rgba(15,22,35,0.45) 55%,
+  rgba(15,22,35,0.15) 100%)`
+- Noise texture at 4% opacity over overlay
 
 **Content:**
 ```
-LABEL:     "C4ISR · UAV Systems · Battle Management"
-           (11px Inter 500 uppercase — Arctic White #C8D8E8)
+EYEBROW:   "Defense · Intelligence · Unmanned Systems"
+           (11px Inter 500 uppercase — #C8D8E8 — 0.14em spacing)
 
 HEADLINE:  "Command"
            "the Uncharted."
-           (72px Space Grotesk 800 — White #FFFFFF)
-           (split across two lines deliberately)
+           (72px Space Grotesk 800 — #FFFFFF
+            two lines, letter-spacing: -0.03em)
 
-BODY:      "Uraan AI builds the full stack — from airframes and
-            onboard electronics to mission control software and
-            command-and-control platforms. Everything in-house.
-            Everything integrated."
-           (18px Inter 400 — rgba(255,255,255,0.75) — max 560px width)
+BODY:      "Uraan AI is a vertically integrated defense and
+            intelligence technology company. We design, build,
+            and deploy C4ISR systems, unmanned platforms, and
+            hardware — every layer of the stack, entirely
+            in-house."
+           (18px Inter 400 — rgba(255,255,255,0.72) — max 560px)
 
-CTA ROW:   [Get in Touch]          [Learn About ENGAGE →]
-            Primary dark btn        Ghost btn (white border,
-            (bg #C8D8E8,            white text, transparent bg)
-            text #0F1623)
+CTA ROW:
+  [Get in Touch]            [Explore Our Products →]
+  bg #C8D8E8                Ghost — white border,
+  text #0F1623              white text, transparent bg
+  (primary accent)          → /products
 ```
 
-**Scroll Indicator:**
-- Thin vertical line (1px, 48px tall, Arctic White 40% opacity)
-- Small downward chevron below
-- Pulsing opacity animation: `1 → 0.3 → 1`, 2s loop
-- Disappears after user scrolls 100px
+**Scroll indicator:**
+- 1px vertical line, 48px, Arctic White 40% opacity
+- Chevron below
+- Pulsing: opacity 1→0.3→1, 2s loop
+- Disappears after 100px scroll
 
-**Animation sequence (on page load):**
+**Animation sequence (page load):**
 ```
 0ms    Background fades in (fadeIn 1.0s)
-200ms  Label slides up (fadeUp 0.5s)
-350ms  Headline line 1 slides up (fadeUp 0.7s)
-450ms  Headline line 2 slides up (fadeUp 0.7s, delay 0.1s)
-600ms  Body slides up (fadeUp 0.5s)
-800ms  CTA row slides up + scaleUp (0.4s)
-1000ms Scroll indicator fades in (fadeIn 0.3s)
+200ms  Eyebrow slideRight (0.4s)
+350ms  Headline line 1 fadeUp (0.7s)
+450ms  Headline line 2 fadeUp (0.7s, delay 0.1s after line 1)
+600ms  Body fadeUp (0.5s)
+800ms  CTA row scaleUp (0.4s)
+1000ms Scroll indicator fadeIn (0.3s)
 ```
 
-**Mobile adjustments:**
-- Headline: 40px on mobile, 56px on tablet
-- Body: 16px
-- CTA row: stacked vertically, full width buttons
-- Content: centered on mobile
+**Mobile:** Headline 40px, body 16px, CTAs stacked full-width
 
 ---
 
-## Section 03 — Positioning Statement
+## Section 03 — Mission Statement
 
-**Component:** src/components/sections/PositioningStatement.tsx
-**Type:** Editorial — full width, centered
+**Component:** src/components/sections/MissionStatement.tsx
 **Background:** Tactical Linen `#F0F2F0`
 **Padding:** 120px top and bottom
 
 **Layout:**
 ```
-[Centered — max 800px]
+[Centered — max 840px]
   LABEL
-  LARGE STATEMENT
+  STATEMENT
   SUPPORTING TEXT
   RULE LINE
 [/Centered]
@@ -145,153 +154,145 @@ CTA ROW:   [Get in Touch]          [Learn About ENGAGE →]
 **Content:**
 ```
 LABEL:     "What We Are"
-           (SectionLabel component — muted)
+           (SectionLabel — muted — centered)
 
 STATEMENT: "Not a drone company. Not a software vendor.
             A systems company."
-           (56px Space Grotesk 800 — Slate Navy #0F1623)
-           (center-aligned — exception to the no-center rule
-            because this is a deliberate editorial moment)
+           (56px Space Grotesk 800 — #0F1623 — centered
+            letter-spacing: -0.025em — line-height: 1.1)
 
-SUPPORT:   "Uraan AI designs, manufactures, and deploys vertically
-            integrated C4I systems and unmanned aerial vehicles —
-            every layer of the stack built in-house. No third-party
-            modules. No bolt-on integrations. No dependency on
-            Western export licenses."
-           (18px Inter 400 — secondary text #5A6464 — max 640px)
-           (center-aligned)
+SUPPORT:   "Uraan AI designs, manufactures, and deploys
+            vertically integrated command and control systems
+            alongside unmanned aerial vehicles — with every
+            layer of the stack built in-house. No third-party
+            modules. No bolt-on integrations. No dependency
+            on foreign export licenses."
+           (18px Inter 400 — #5A6464 — centered — max 640px
+            line-height: 1.75)
 
-RULE:      Horizontal rule below — 120px wide, 1px, #D8DCD8
-           animates from scaleX 0→1 on scroll entry
+RULE:      120px wide, 1px, #D8DCD8 — centered
+           scaleX 0→1 on scroll entry
 ```
 
 **Animation:**
-- Label: fadeUp, 0.4s
-- Statement: fadeUp, 0.7s, delay 0.1s
-- Support text: fadeUp, 0.5s, delay 0.25s
+- Label: fadeUp 0.4s
+- Statement: fadeUp 0.7s, delay 0.1s
+- Support: fadeUp 0.5s, delay 0.25s
 - Rule: scaleX 0→1, 0.8s, delay 0.4s
 
 ---
 
-## Section 04 — ENGAGE Platform Preview
+## Section 04 — What We Build
 
-**Component:** src/components/sections/EngagePreview.tsx
-**Type:** Split Section alternating (design-spec.md §04 Type B)
+**Component:** src/components/sections/WhatWeBuild.tsx
 **Background:** White `#FFFFFF`
 **Padding:** 120px top and bottom
 
+**Job:** Communicate the four capability pillars of Uraan AI
+as a company — not products, not modules, not features.
+The four pillars are what the company does at its core.
+
 **Layout:**
 ```
-[Two column — 50/50 — max 1280px]
-  Left (text):
-    LABEL
-    HEADLINE
-    BODY
-    MODULE TAGS
-    CTA
-
-  Right (visual):
-    ENGAGE UI MOCKUP
-    (dark-chrome device frame, slight perspective)
-[/Two column]
+[Max 1280px centered]
+  LABEL + HEADLINE + BODY  (left-aligned, max 600px)
+  [4-column pillar grid]
+    [Pillar card × 4]
+  [/4-column]
+  CTA (left-aligned)
+[/Max 1280px]
 ```
 
-**Content:**
+**Header:**
 ```
-LABEL:    "Flagship Platform"
+LABEL:    "What We Build"
 
-HEADLINE: "ENGAGE — Enhanced Network for Global
-           Awareness and Guided Engagements."
+HEADLINE: "The full stack.
+           Every layer in-house."
           (40px Space Grotesk 700)
 
-BODY:     "A modular C4ISR platform designed for defense,
-           government, and commercial operations. Complete
-           command, control, communications, intelligence,
-           and UAV mission management — from a single,
-           unified interface."
-          (16px Inter 400)
-
-MODULE TAGS (horizontal pill row — non-clickable):
-  [Command]  [Eyes]  [Terra]  [Horizon]  [Shield]  [Intel]
-  (12px Inter 500 — bg: rgba(15,22,35,0.06) — text: #0F1623)
-  (8px 14px padding — border-radius: 9999px)
-
-CTA:      [Learn About ENGAGE →]
-          Internal link → /products/engage
-          (text link style — no button chrome — Slate Navy with
-           underline on hover)
+BODY:     "From airframes to AI — Uraan AI builds every
+           component, every system, and every integration
+           that makes C4ISR and unmanned operations possible.
+           Nothing outsourced. Nothing dependent on a
+           third party."
+          (16px Inter 400 — max 560px)
 ```
 
-**Visual (right column):**
-- ENGAGE dashboard screenshot in a dark laptop/monitor frame
-- Frame: `#1A1A2E` border, `border-radius: 12px`
-- Slight 3D perspective tilt: `perspective(1200px) rotateY(-8deg)`
-- Drop shadow: `0 40px 80px rgba(15,22,35,0.2)`
-- On scroll: tilt reduces from -8deg → 0deg as section enters viewport
-  (useTransform on scrollYProgress)
+**Pillar cards (4 — equal columns):**
+
+Each pillar card anatomy:
+```
+[White card — border 1px #D8DCD8 — border-radius 12px]
+[Top accent strip — 3px — pillar color]
+[Padding: 28px]
+  [Icon — 40px — pillar color]
+  [Title — 20px Space Grotesk 700 — #0F1623 — mt 20px]
+  [Body — 14px Inter 400 — #5A6464 — mt 10px — lh 1.6]
+  [Link — "Learn more →" — 13px Inter 500 — pillar color
+   appears on hover only]
+[/Padding]
+[/White card]
+```
+
+```
+PILLAR 1 — C4ISR SYSTEMS
+Color: #4A9FD4
+Icon: [monitor / radar]
+Title: "C4ISR Systems"
+Body:  "Command, control, communications, computers,
+        and intelligence — integrated into a single
+        unified operational platform."
+Link:  → /capabilities
+
+PILLAR 2 — UAV PLATFORMS
+Color: #00E87F
+Icon: [drone / wind]
+Title: "UAV Platforms"
+Body:  "Full unmanned aerial vehicle design and
+        manufacturing — airframes, payloads, datalinks,
+        and ground control stations."
+Link:  → /capabilities
+
+PILLAR 3 — HARDWARE SYSTEMS
+Color: #C8D8E8
+Icon: [cpu / circuit]
+Title: "Hardware Systems"
+Body:  "Purpose-built ruggedized devices, handheld
+        terminals, and communication hardware — designed
+        to run our software and yours."
+Link:  → /hardware
+
+PILLAR 4 — INTELLIGENCE LAYER
+Color: #9B6DFF
+Icon: [brain / network]
+Title: "Intelligence Layer"
+Body:  "AI-native intelligence across every system —
+        from tactical decision support to real-time
+        data fusion and threat analysis."
+Link:  → /capabilities
+```
+
+**Hover state on cards:**
+- `translateY(-4px)` + shadow increase
+- Top accent strip brightens slightly
+- "Learn more →" link fades in
+
+**CTA:**
+```
+[Explore What We Build →]
+Text link → /capabilities
+```
 
 **Animation:**
-- Left column: slideRight (from left), 0.6s
-- Right column (mockup): slideLeft (from right), 0.6s, delay 0.15s
-- Module tags: staggerContainer, each tag fadeUp, stagger 0.06s
+- Header: fadeUp stagger
+- Cards: staggerContainer — scaleUp + fadeUp, stagger 0.1s
 
 ---
 
-## Section 05 — Stats Bar
+## Section 05 — Who We Serve
 
-**Component:** src/components/sections/StatsBar.tsx
-**Type:** Full-width dark band (design-spec.md §04 Type D)
-**Background:** Slate Navy `#0F1623`
-**Padding:** 80px top and bottom
-
-**Layout:**
-```
-[Full width — Slate Navy]
-  [4 stats — centered — max 1280px — equal columns]
-    [Stat] [Stat] [Stat] [Stat]
-  [/4 stats]
-[/Full width]
-```
-
-**Stats content:**
-```
-Stat 1:  "480+"
-         "Platform Features"
-
-Stat 2:  "13"
-         "Capability Modules"
-
-Stat 3:  "184"
-         "AI Features"
-
-Stat 4:  "4"
-         "Mission Workflows"
-```
-
-**Stat component anatomy:**
-```
-NUMBER:  64px Space Grotesk 800 — White #FFFFFF
-         Count-up animation from 0 on scroll entry
-SUFFIX:  "+" where applicable — same size, Arctic White #C8D8E8
-LABEL:   14px Inter 400 uppercase 0.1em — rgba(255,255,255,0.5)
-         Fades in after number reaches final value (delay 0.3s)
-```
-
-**Dividers between stats:**
-- Vertical rule `1px solid rgba(255,255,255,0.1)` between each stat
-- Hidden on mobile (stats stack 2x2)
-
-**Animation:**
-- All 4 stats enter together: fadeUp 0.5s
-- Count-up starts: 800ms ease-out, triggers on inView
-- Stagger between stat count-ups: 0.12s
-
----
-
-## Section 06 — Capabilities Strip
-
-**Component:** src/components/sections/CapabilitiesStrip.tsx
-**Type:** Feature Grid (design-spec.md §04 Type C)
+**Component:** src/components/sections/WhoWeServe.tsx
 **Background:** Tactical Linen `#F0F2F0`
 **Padding:** 120px top and bottom
 
@@ -299,384 +300,373 @@ LABEL:   14px Inter 400 uppercase 0.1em — rgba(255,255,255,0.5)
 ```
 [Max 1280px centered]
   LABEL + HEADLINE (left-aligned)
-  BODY (left-aligned, max 560px)
-  [3-column grid]
-    [Capability cell × 6]
-  [/3-column grid]
-  CTA row (left-aligned)
+  [Sector grid — 3 col × 2 row]
+    [Sector card × 6 — abbreviated from full /verticals list]
+  [/Sector grid]
+  CTA (left-aligned)
 [/Max 1280px]
 ```
 
-**Header content:**
-```
-LABEL:    "What We Build"
-
-HEADLINE: "The full stack.
-           Nothing outsourced."
-          (40px Space Grotesk 700)
-
-BODY:     "Hardware, firmware, software, platform — designed,
-           manufactured, and deployed by Uraan AI. Every layer
-           purpose-built. Every integration owned."
-          (16px Inter 400 — max 560px)
-```
-
-**Capability cells (6 total — 3 col × 2 row):**
-```
-Cell 1:  [Icon: tower/signal]
-         "Command & Control"
-         "Centralized mission command with real-time
-          operational authority"
-
-Cell 2:  [Icon: satellite/radar]
-         "Intelligence & ISR"
-         "Data fusion, sensor integration, and real-time
-          surveillance overlays"
-
-Cell 3:  [Icon: drone/uav]
-         "UAV Systems"
-         "Full aircraft design — airframes, propulsion,
-          payloads, and ground control"
-
-Cell 4:  [Icon: map/globe]
-         "Battle Visualization"
-         "2D and 3D tactical mapping with NATO-standard
-          military symbology"
-
-Cell 5:  [Icon: shield/radar]
-         "Air & Missile Defense"
-         "Integrated IAMD — radar, tracking, weapon-target
-          pairing, and threat assessment"
-
-Cell 6:  [Icon: cpu/brain]
-         "AI Intelligence Layer"
-         "184 AI features embedded across every module —
-          not bolted on"
-```
-
-**Cell anatomy (no card chrome):**
-```
-[Icon — 32px — Slate Navy — Lucide outline style]
-[Title — 16px Space Grotesk 500 — Slate Navy — margin-top 16px]
-[Body — 14px Inter 400 — secondary #5A6464 — margin-top 8px]
-```
-
-**CTA:**
-```
-[Explore All Capabilities →]
-Link → /capabilities (text link, no button chrome)
-```
-
-**Animation:**
-- Label + Headline: fadeUp, stagger 0.1s
-- Body: fadeUp, delay 0.2s
-- Grid: staggerContainer — each cell fadeUp, stagger 0.08s
-
----
-
-## Section 07 — Client Verticals
-
-**Component:** src/components/sections/Verticals.tsx
-**Type:** Horizontal scroll strip (design-spec.md §06)
-**Background:** White `#FFFFFF`
-**Padding:** 120px top, 80px bottom
-
-**Layout:**
-```
-[Max 1280px centered — header]
-  LABEL + HEADLINE (left-aligned)
-
-[Full width — horizontal scroll container]
-  [Vertical card × 7 — horizontal strip]
-
-[Max 1280px centered — footer]
-  CTA
-```
-
-**Header content:**
+**Header:**
 ```
 LABEL:    "Who We Serve"
 
-HEADLINE: "One platform.
-           Every mission."
+HEADLINE: "Defense-first.
+           Not defense-only."
           (40px Space Grotesk 700)
 ```
 
-**Vertical cards (7 total — horizontal scroll):**
-Each card: 280px wide, full height of container (~320px)
+**Sector cards (6 — abbreviated — full list on /verticals):**
 
+Card anatomy — no card chrome, just icon + title + body:
 ```
-Card 1 — DEFENSE & MILITARY (featured — slightly taller)
-  Background: Slate Navy #0F1623
-  Icon: [shield]
-  Title: "Defense & Military" (White)
-  Body:  "Full C4ISR, battle management, UAV operations,
-          and mission planning for defense forces."
-         (Arctic White, muted)
-  Badge: "PRIMARY" (Arctic White badge)
-
-Card 2 — BORDER MANAGEMENT
-  Background: White, border 1px #D8DCD8
-  Icon: [map-pin]
-  Title: "Border Management"
-  Body:  "Surveillance, intrusion detection, and patrol
-          coordination across extended perimeters."
-
-Card 3 — MUNICIPAL GOVERNMENT
-  Icon: [building]
-  Title: "Municipal Government"
-  Body:  "Urban surveillance, infrastructure monitoring,
-          and emergency coordination."
-
-Card 4 — AGRICULTURE
-  Icon: [leaf]
-  Title: "Agriculture"
-  Body:  "Precision farming, crop surveillance, and
-          large-area geospatial mapping."
-
-Card 5 — SEARCH & RESCUE
-  Icon: [search]
-  Title: "Search & Rescue"
-  Body:  "Aerial search, thermal imaging, and ground
-          team coordination in critical operations."
-
-Card 6 — LOGISTICS & DELIVERY
-  Icon: [package]
-  Title: "Logistics & Delivery"
-  Body:  "Military supply drops and commercial last-mile
-          delivery via autonomous UAV."
-
-Card 7 — ENTERPRISE
-  Icon: [briefcase]
-  Title: "Private Enterprise"
-  Body:  "Custom module selection for any organisation
-          needing ISR or C2 capabilities."
+[Icon — 28px — Slate Navy]
+[Title — 16px Space Grotesk 500 — #0F1623 — mt 14px]
+[Body — 14px Inter 400 — #5A6464 — mt 8px]
 ```
 
-**Scroll behaviour:**
-- Cards scroll horizontally as user scrolls vertically
-- Driven by `useScroll` on section container
-- `useTransform(scrollYProgress, [0, 1], ['0%', '-55%'])`
-- On mobile: native horizontal swipe scroll
+```
+SECTOR 1: [shield] "Defense & Military"
+  "Armed forces, border agencies, and intelligence
+   organisations worldwide."
 
-**Animation:**
-- Header: fadeUp on scroll entry
-- Cards: staggerContainer as strip enters view
-  Each card: fadeUp, stagger 0.07s
+SECTOR 2: [building-2] "Government & Civil"
+  "National and municipal government bodies,
+   emergency management, and law enforcement."
+
+SECTOR 3: [zap] "Critical Infrastructure"
+  "Energy, water, transportation, and port
+   authorities requiring persistent surveillance."
+
+SECTOR 4: [lock] "Private Security"
+  "Industrial facilities, private estates, oil
+   and gas operations, and mining installations."
+
+SECTOR 5: [map] "Border & Maritime"
+  "Extended perimeter monitoring, coastal
+   surveillance, and patrol coordination."
+
+SECTOR 6: [search] "Search & Rescue"
+  "Aerial search operations, thermal imaging,
+   and disaster response coordination."
+```
 
 **CTA:**
 ```
-[Explore All Verticals →]
-Link → /verticals
+[See All Industries We Serve →]
+Text link → /verticals
 ```
+
+**Animation:**
+- Header: fadeUp stagger
+- Cards: staggerContainer — fadeUp, stagger 0.08s
 
 ---
 
-## Section 08 — Competitive Positioning
+## Section 06 — Geographic Reach
 
-**Component:** src/components/sections/Positioning.tsx
+**Component:** src/components/sections/GeographicReach.tsx
 **Type:** Split Section (design-spec.md §04 Type B)
-**Background:** Tactical Linen `#F0F2F0`
+**Background:** White `#FFFFFF`
 **Padding:** 120px top and bottom
 
 **Layout:**
 ```
-[Two column — 45/55 — max 1280px]
+[Two column — 55/45 — max 1280px]
   Left (text):
     LABEL
     HEADLINE
     BODY
-    COMPARISON POINTS (3 rows)
-    CTA
+    REGION LIST
+    NOTE
 
   Right (visual):
-    POSITIONING DIAGRAM
+    WORLD MAP (SVG — simplified outline)
+    Highlighted regions: South Asia, Middle East,
+    Southeast Asia, rest of world in muted tone
 [/Two column]
+```
+
+**Left content:**
+```
+LABEL:    "Where We Operate"
+
+HEADLINE: "Built in Pakistan.
+           Deployed worldwide."
+          (40px Space Grotesk 700)
+
+BODY:     "Uraan AI was founded in Pakistan with a
+            singular thesis: South Asia and the broader
+            emerging-market world deserves sovereign
+            defense technology that does not depend on
+            Western export licenses or foreign government
+            approval. Our products are built here —
+            and available everywhere."
+          (16px Inter 400 — max 520px)
+
+REGION LIST (4 items — icon + label + descriptor):
+
+  [map-pin] Pakistan & South Asia
+            "Our founding market and primary operations base"
+
+  [map-pin] Middle East
+            "Active expansion market — aligned defense
+             technology needs"
+
+  [map-pin] Southeast Asia
+            "Philippines, Indonesia, Bangladesh and
+             neighboring nations"
+
+  [globe]   Global
+            "Uraan AI products are available for deployment
+             anywhere in the world"
+
+NOTE:     "Our technology carries no export license
+           restrictions from any foreign government."
+          (13px Inter 500 — #0F1623 — border-left 3px #00E87F
+           padding-left 14px — margin-top 28px)
+```
+
+**Right — World Map SVG:**
+- Simplified world map SVG (outline only, no fills initially)
+- South Asia: filled `rgba(200,216,232,0.5)` (Arctic White tint)
+- Middle East: filled `rgba(200,216,232,0.35)`
+- Southeast Asia: filled `rgba(200,216,232,0.25)`
+- Rest of world: filled `rgba(15,22,35,0.04)` (near invisible)
+- Region fills animate in on scroll entry, stagger 0.2s each
+- No labels on the map — regions identified by left column list
+
+**Animation:**
+- Left: slideRight 0.6s
+- Map: fadeIn 0.8s, then region fills scaleUp stagger
+
+---
+
+## Section 07 — Research Foundation
+
+**Component:** src/components/sections/ResearchCallout.tsx
+**Background:** Slate Navy `#0F1623`
+**Padding:** 80px top and bottom
+
+**Job:** One tight callout — signal that Uraan AI's products
+are built on documented research, not just product instinct.
+Pull the reader toward /research.
+
+**Layout:**
+```
+[Full width — Slate Navy]
+  [Two column — 60/40 — max 1280px]
+    Left:
+      LABEL
+      HEADLINE
+      BODY
+
+    Right:
+      RESEARCH AREA TAGS (pill list)
+      CTA
+  [/Two column]
+[/Full width]
 ```
 
 **Content:**
 ```
-LABEL:    "Why Uraan AI"
+LABEL:    "Research Foundation"
+          (Arctic White — muted)
 
-HEADLINE: "The sovereign alternative."
-          (40px Space Grotesk 700)
+HEADLINE: "Every product starts
+           with research."
+          (36px Space Grotesk 700 — White)
 
-BODY:     "Western defense platforms require export licenses,
-           third-party integrations, and foreign dependency.
-           Uraan AI is built in Pakistan, for South Asian
-           operators — sovereign, self-contained, and purpose-
-           built for this region."
-          (16px Inter 400)
+BODY:     "Uraan AI does not build from pitch decks.
+           Every capability in our platform and hardware
+           is backed by documented research — from
+           geospatial intelligence to GPS-denied navigation
+           to AI for tactical decision support."
+          (15px Inter 400 — rgba(255,255,255,0.65) — max 460px)
 
-COMPARISON POINTS (3 rows — icon + label + description):
+RESEARCH TAGS (right column — pill grid):
+  [Geospatial Intelligence]
+  [UAV Autonomy]
+  [Data Fusion]
+  [GPS-Denied Navigation]
+  [Tactical AI]
+  [Encrypted Communications]
+  (12px Inter 500 — bg rgba(255,255,255,0.08)
+   border 1px rgba(255,255,255,0.15) — text white
+   padding 6px 14px — border-radius 9999px)
 
-  Row 1:  [checkmark icon — Signal Green]
-          "Vertically integrated"
-          "Hardware to platform — every layer in-house.
-           No vendor lock-in, no integration risk."
-
-  Row 2:  [checkmark icon — Signal Green]
-          "No export license dependency"
-          "Built in Pakistan. Deployed in Pakistan.
-           No foreign government approval required."
-
-  Row 3:  [checkmark icon — Signal Green]
-          "AI-native, not AI-added"
-          "184 AI features embedded across every module
-           from the ground up — not retrofitted."
+CTA (right column, below tags):
+  [Visit the Research Center →]
+  → /research
+  (text link — Arctic White #C8D8E8)
 ```
 
-**Visual (right column):**
-- Clean diagram: concentric positioning graphic
-- Center label: "Uraan AI"
-- Inner ring labels: "Hardware" "Firmware" "Software" "Platform"
-- Outer ring labels: competitor category names only
-  (no competitor logos — "Western C4ISR" "UAV Manufacturers"
-  "BMS Software" "Regional Defense R&D")
-- Diagram: SVG, rendered as React component
-- Colors: Slate Navy rings, Arctic White labels, Signal Green center dot
-
 **Animation:**
-- Left column: slideRight, 0.6s
-- Right diagram: fadeIn, 0.8s, delay 0.2s — then rings
-  animate scaleX 0→1 sequentially (stagger 0.15s per ring)
+- Left: slideRight 0.6s
+- Tags: staggerContainer — fadeUp, stagger 0.06s
+- CTA: fadeUp, delay 0.5s
+
+---
+
+## Section 08 — Company Capability Stats
+
+**Component:** src/components/sections/CompanyStats.tsx
+**Type:** Stats Bar — dark band (design-spec.md §04 Type D)
+
+**Important:** These are COMPANY stats — not product feature counts.
+They describe the organisation's capability and depth,
+not specific product metrics.
+
+**Background:** `#0A0D16` (slightly deeper than Slate Navy)
+**Padding:** 80px top and bottom
+
+**Layout:**
+```
+[Full width]
+  LABEL + HEADLINE (centered, above stats)
+  [4 stats — centered — max 1280px]
+[/Full width]
+```
+
+**Header (above stat row):**
+```
+LABEL:    "The Organisation"
+          (text-label — Arctic White — muted — centered)
+```
+
+**Stats (4):**
+```
+Stat 1:  "15+"
+         "Years collective R&D experience"
+
+Stat 2:  "8"
+         "Defense & intelligence domains covered"
+
+Stat 3:  "12+"
+         "International standards implemented"
+
+Stat 4:  "3"
+         "Active research programs"
+```
+
+**Note:** These figures must be confirmed against real data
+before launch. Replace with accurate numbers. The format
+and animation remain — only values change.
+
+**Stat anatomy:** identical to design-spec StatsBar pattern
+- 64px Space Grotesk 800, White — count-up on scroll entry
+- Dividers: 1px rgba(255,255,255,0.1)
+- Label: 14px Inter 400 uppercase 0.1em — rgba(255,255,255,0.5)
+
+**Animation:** fadeUp stagger, count-up on inView
 
 ---
 
 ## Section 09 — CTA Block
 
 **Component:** src/components/sections/CTABlock.tsx
-**Type:** Full-Width CTA (design-spec.md §04 Type F)
-**Background:** Slate Navy `#0F1623`
+**Background:** Tactical Linen `#F0F2F0`
 **Padding:** 120px top and bottom
 
 **Layout:**
 ```
-[Full width — Slate Navy]
-  [Centered — max 640px]
-    LABEL
-    HEADLINE
-    BODY
-    CTA BUTTON
-    SECONDARY LINK
-  [/Centered]
-[/Full width]
+[Centered — max 640px]
+  LABEL
+  HEADLINE
+  BODY
+  PRIMARY BUTTON
+  SECONDARY LINK
+[/Centered]
 ```
 
 **Content:**
 ```
 LABEL:    "Get Started"
-          (Arctic White — muted)
+          (SectionLabel — muted — centered)
 
-HEADLINE: "Ready to command
-           the uncharted?"
-          (48px Space Grotesk 800 — White)
-          (center-aligned)
+HEADLINE: "Ready to talk?"
+          (48px Space Grotesk 800 — #0F1623 — centered)
 
-BODY:     "ENGAGE access is granted by approval only.
-           Reach out to begin a conversation."
-          (16px Inter 400 — rgba(255,255,255,0.6))
-          (center-aligned)
+BODY:     "Whether you represent a defense organisation,
+           a government body, a private enterprise, or
+           an investment firm — we would like to hear
+           from you."
+          (16px Inter 400 — #5A6464 — centered — max 480px)
 
 PRIMARY:  [Get in Touch]
           → /contact
-          bg: #C8D8E8  text: #0F1623
-          (primary accent button)
+          bg: #0F1623  text: #F0F2F0
+          hover: bg #141D2E, translateY(-1px)
 
-SECONDARY: "Learn about ENGAGE →"
-           → /products/engage
-           (text link — Arctic White — no button chrome)
+SECONDARY: "Explore our products →"
+           → /products
+           (text link — #5A6464 — underline on hover)
 ```
 
-**Background detail:**
-- Same subtle noise texture as hero (4% opacity)
-- No photography — solid Slate Navy with texture only
-
 **Animation:**
-- All content: fadeUp, stagger 0.1s between elements
-- Button: scaleUp, 0.4s, delay 0.4s
-- On button hover: translateY(-2px) + glow
-  `box-shadow: 0 8px 24px rgba(200,216,232,0.2)`
+- All content: fadeUp stagger 0.1s
+- Button: scaleUp 0.4s, delay 0.35s
 
 ---
 
 ## Section 10 — Footer
 
 **Component:** src/components/layout/Footer.tsx
-**Background:** `#0A0D16` (slightly deeper than Slate Navy)
+**Background:** `#0A0D16`
 **Padding:** 80px top, 40px bottom
 
-**Layout:**
-```
-[Max 1280px centered]
-  [4 columns — top section]
-    Col 1: Logo + tagline + social
-    Col 2: Products links
-    Col 3: Company links
-    Col 4: Connect links
-
-  [Divider — 1px solid rgba(255,255,255,0.08)]
-
-  [Bottom bar — 2 column]
-    Left:  "© 2026 Uraan AI. All rights reserved."
-    Right: Privacy Policy  ·  Terms of Use
-[/Max 1280px]
-```
-
-**Column content:**
+**Content:**
 ```
 Col 1 — Brand:
   [Eagle SVG — white — 32px height]
   "Uraan AI"  (Space Grotesk 700 — white — 14px)
   "Command the Uncharted."
   (Inter 400 — rgba(255,255,255,0.4) — 12px — italic)
-  [margin-top: 24px]
-  Social icons (LinkedIn, Twitter/X) — white 60% opacity
-  Hover: 100% opacity
+  [Social icons — LinkedIn, Twitter/X — white 60% opacity]
 
 Col 2 — Products:
-  Label: "PRODUCTS"  (text-label component — muted)
-  Links:
-    Products Overview  → /products
-    ENGAGE Platform    → /products/engage
+  Label: "PRODUCTS"
+  Products Overview    → /products
+  ENGAGE Platform      → /products/engage
+  Hardware Systems     → /hardware
 
 Col 3 — Company:
   Label: "COMPANY"
-  Links:
-    About             → /about
-    Capabilities      → /capabilities
-    Technology        → /technology
-    Verticals         → /verticals
+  About                → /about
+  Capabilities         → /capabilities
+  Technology           → /technology
+  Research             → /research
 
 Col 4 — Connect:
   Label: "CONNECT"
-  Links:
-    Investors         → /investors
-    Contact           → /contact
-    Careers           → /careers
+  Verticals            → /verticals
+  Investors            → /investors
+  Contact              → /contact
+  Careers              → /careers
+
+Bottom bar:
+  © 2026 Uraan AI. All rights reserved.
+  Privacy Policy · Terms of Use
 ```
 
 **Link styling:**
-- Default: `rgba(255,255,255,0.5)` — 13px Inter 400
-- Hover: `rgba(255,255,255,0.9)` — transition 150ms
-- Line-height: 2.2 (generous vertical spacing between links)
+- Default: rgba(255,255,255,0.5) — 13px Inter 400
+- Hover: rgba(255,255,255,0.9) — 150ms transition
+- Line-height: 2.2
 
-**Animation:**
-- Footer animates on scroll entry: staggerContainer
-- Each column: fadeUp, stagger 0.08s
+**Animation:** staggerContainer — each column fadeUp, stagger 0.08s
 
 ---
 
 ## SEO Metadata
 
 ```tsx
-// src/app/page.tsx
-
 export const metadata = {
   title: 'Uraan AI — Command the Uncharted',
-  description: 'Uraan AI is South Asia\'s full-stack defense technology
-    company. We build C4ISR systems, UAV platforms, and the ENGAGE
-    battle management platform — entirely in-house.',
+  description:
+    'Uraan AI is a vertically integrated defense and intelligence ' +
+    'technology company — building C4ISR systems, UAV platforms, ' +
+    'and hardware entirely in-house for global deployment.',
   openGraph: {
     title: 'Uraan AI — Command the Uncharted',
     description: 'South Asia\'s sovereign defense technology company.',
@@ -697,22 +687,27 @@ export const metadata = {
 
 ## Implementation Notes for Claude Code
 
-1. Build sections as independent components in `src/components/sections/`
+1. Build each section as an independent component in
+   `src/components/sections/`
 2. Import animation variants from `src/lib/animation.ts`
 3. Wrap every animated element in `<ScrollReveal>` component
-4. Stats use `<CountUp>` component — values passed as props
-5. Hero background image: use placeholder dark abstract image until
-   real photography is sourced — name it `/public/images/hero-bg.jpg`
-6. ENGAGE mockup screenshot: use a dark placeholder panel until real
-   screenshot is provided — name it `/public/images/engage-mockup.jpg`
-7. All icons from Lucide React — `import { Shield, Cpu, Map } from 'lucide-react'`
-8. Positioning diagram: build as inline SVG React component at
-   `src/components/ui/PositioningDiagram.tsx`
-9. Vertical cards horizontal scroll: use CSS `overflow-x: hidden` on
-   outer container, Framer Motion `x` transform on inner strip
-10. Test all scroll animations at 0.5x scroll speed in DevTools
+4. World map: use a simplified SVG world map — source from
+   `https://unpkg.com/world-atlas@2/countries-110m.json`
+   and render with d3 or as a static SVG
+5. Company stats: confirm numbers with Awais before build —
+   use placeholder values during development
+6. Pillar card "Learn more" links appear on hover only —
+   use CSS `opacity: 0` default, `opacity: 1` on card hover
+7. Hero background: `/public/images/hero-bg.jpg` — dark
+   aerial placeholder until real image is sourced
+8. Geographic map region highlights: build as a separate
+   component `src/components/ui/WorldMap.tsx`
+9. Research tags in Section 07: non-clickable pills —
+   visual only, no links
+10. CTA Block in Section 09 uses light mode button style
+    (dark bg, light text) — opposite to ENGAGE page CTA Block
 
 ---
 
-*Uraan AI Homepage Specification v1.0 — specs/homepage-spec.md*
-*Next: specs/engage-spec.md*
+*Uraan AI Homepage Specification v2.0 — specs/homepage-spec.md*
+*Replaces v1.0 — ENGAGE showcase removed, company-first structure.*

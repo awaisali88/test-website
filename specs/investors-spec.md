@@ -1,5 +1,5 @@
 # Uraan AI — Investors Page Specification
-**Version 1.0 — April 2026**
+**Version 1.1 — April 2026**
 *specs/investors-spec.md*
 
 ---
@@ -18,14 +18,22 @@ and without revealing anything sensitive.
 We are not fundraising publicly. We are presenting a serious
 opportunity to serious investors.
 
+**Market framing:** Global. Uraan AI products are available
+worldwide. South Asia, Middle East, and Southeast Asia are the
+founding and priority markets — but the addressable opportunity
+is the global defense and security technology market.
+Do not use specific regional market size figures unless they are
+sourced and defensible. Frame around the structural gap
+(no sovereign alternative exists) rather than a dollar figure.
+
 **Critical rules:**
 - No funding amount mentioned anywhere on the page
 - No public pitch deck link
 - No valuation discussion
 - No "we are raising" language
-- Single CTA only — "Request an Introduction" → /contact
-- Every word must pass the test:
-  "Would a serious fund manager find this credible?"
+- Single CTA — "Request an Introduction" → /contact/investor
+- No specific market size figures unless sourced
+- Every word must pass: "Would a serious fund manager find this credible?"
 
 **Page sections (in order):**
 1. Navigation (shared)
@@ -72,19 +80,21 @@ not a startup fundraising landing page.
 EYEBROW:  "Investor Relations"
           (11px Inter 500 uppercase — muted #8A9494 — 0.12em)
 
-HEADLINE: "South Asia's defense
+HEADLINE: "The sovereign defense
            technology opportunity."
           (56px Space Grotesk 800 — Slate Navy #0F1623
            letter-spacing: -0.025em)
 
 BODY:     "Uraan AI is building the full-stack sovereign
-           defense technology platform for South Asia and
-           emerging markets — the region's first vertically
-           integrated C4ISR and unmanned systems company.
+           defense technology platform for South Asia,
+           the Middle East, and global emerging markets —
+           the first vertically integrated C4ISR and
+           unmanned systems company in the region.
 
            We build everything in-house. We depend on
            no foreign vendor, no export license, and no
-           third-party integration. What we build, we own."
+           third-party integration. What we build, we own.
+           And we can sell it anywhere in the world."
           (18px Inter 400 — secondary #5A6464 — max 540px
            line-height: 1.75)
 ```
@@ -95,25 +105,25 @@ BODY:     "Uraan AI is building the full-stack sovereign
 [Padding: 32px]
 
   Fact 1:
-    "$10B+"
+    "Zero"
     (40px Space Grotesk 800 — Slate Navy)
-    "South Asia defense market"
+    "Sovereign C4ISR platforms in South Asia or the Middle East"
     (13px Inter 400 — muted)
 
   [Divider — 1px #D8DCD8]
 
   Fact 2:
-    "Zero"
+    "First"
     (40px Space Grotesk 800 — Slate Navy)
-    "Sovereign C4ISR platforms in the region"
+    "Vertically integrated defense tech company in the region"
     (13px Inter 400 — muted)
 
   [Divider — 1px #D8DCD8]
 
   Fact 3:
-    "First"
+    "Global"
     (40px Space Grotesk 800 — Slate Navy)
-    "Vertically integrated defense tech in South Asia"
+    "No export restrictions on any Uraan AI product"
     (13px Inter 400 — muted)
 
 [/White card]
@@ -154,12 +164,16 @@ HEADLINE: "A market underserved
            by design."
           (40px Space Grotesk 700)
 
-BODY:     "South Asia and emerging markets represent one of
-           the largest and fastest-growing defense markets
-           in the world — yet remain almost entirely dependent
-           on Western systems that carry export restrictions,
-           foreign policy conditions, and long procurement
-           cycles. That dependency is the opportunity."
+BODY:     "The global defense and security technology market
+           is one of the largest in the world — yet vast
+           portions of it remain entirely dependent on Western
+           systems that carry export restrictions, foreign
+           policy conditions, and years-long procurement cycles.
+           South Asia, the Middle East, and Southeast Asia
+           collectively represent hundreds of millions of people
+           and dozens of governments with urgent, unmet defense
+           technology needs. That structural gap is the
+           opportunity."
           (16px Inter 400 — max 620px)
 ```
 
@@ -168,7 +182,7 @@ BODY:     "South Asia and emerging markets represent one of
 Card anatomy:
 ```
 [White card — border 1px #D8DCD8 — border-radius 12px — padding 32px]
-  [Number / Scale — 48px Space Grotesk 800 — Slate Navy]
+  [Scale word — 48px Space Grotesk 800 — Slate Navy]
   [Label — 12px Inter 500 uppercase 0.1em — muted — margin-top 4px]
   [Divider — 1px #D8DCD8 — margin 20px 0]
   [Explanation — 14px Inter 400 — secondary — line-height 1.6]
@@ -177,28 +191,30 @@ Card anatomy:
 
 ```
 CARD 1:
-  Number:  "$10B+"
-  Label:   "South Asia defense spend annually"
-  Body:    "Pakistan, India, Bangladesh, and Sri Lanka
-            collectively spend over $10 billion annually
-            on defense — with UAV and C4ISR procurement
-            growing faster than any other segment."
+  Word:    "Zero"
+  Label:   "Sovereign C4ISR vendors in South Asia or Middle East"
+  Body:    "Every C4ISR system currently deployed across
+            South Asia and the Middle East is imported —
+            from the US, UK, France, Turkey, or China.
+            No regional sovereign alternative exists. Until now."
 
 CARD 2:
-  Number:  "0"
-  Label:   "Sovereign C4ISR vendors in the region"
-  Body:    "Every C4ISR system deployed in South Asia
-            today is imported — from the US, UK, France,
-            Turkey, or China. No regional sovereign
-            alternative exists. Until now."
+  Word:    "None"
+  Label:   "Regional alternatives free of export restrictions"
+  Body:    "Western defense technology vendors operate
+            under ITAR, EAR, and foreign policy constraints
+            that limit or block sales to large portions of
+            the very markets that need this technology most.
+            Uraan AI carries no such restrictions."
 
 CARD 3:
-  Number:  "72%"
-  Label:   "Defense procurement now prioritizing sovereignty"
-  Body:    "Following export control actions against Pakistan,
-            India, and regional neighbors — sovereign defense
-            technology is a stated national priority across
-            every major South Asian government."
+  Word:    "First"
+  Label:   "Full-stack sovereign defense tech in the region"
+  Body:    "Hardware, firmware, software, and platform —
+            all built in-house, in Pakistan, with no
+            dependency on any foreign component, vendor,
+            or government approval. This is the first
+            company of this kind in the region."
 ```
 
 **Full-width callout strip:**
@@ -207,12 +223,13 @@ CARD 3:
   [Centered — max 800px]
     "The Baykar model — a single country building
      sovereign drone and C4I technology — created a
-     $7 billion company and changed the geopolitics
-     of three conflicts. South Asia has no Baykar yet."
+     multi-billion dollar company and changed the
+     geopolitics of three active conflicts.
+     South Asia and the Middle East have no Baykar.
+     Not yet."
     (20px Space Grotesk 500 — White — centered
      letter-spacing: -0.01em — line-height: 1.5)
 
-    Attribution below:
     "Uraan AI is building that platform."
     (14px Inter 400 — Arctic White #C8D8E8 — centered
      margin-top: 16px)
@@ -223,7 +240,6 @@ CARD 3:
 **Animation:**
 - Header: fadeUp stagger
 - Cards: staggerContainer — scaleUp + fadeUp, stagger 0.12s
-- Numbers: count-up on entry (except "0")
 - Callout strip: fadeUp, 0.6s
 
 ---
@@ -708,8 +724,14 @@ Change to `index: true` when ready for broader visibility.
    anywhere on this page — keep it text-only and institutional
 10. The word "raise", "fundraising", "round", "Series", "valuation"
     must not appear anywhere in the visible page copy
+11. No specific regional market size dollar figures — structural
+    gap argument only (Zero, None, First framing)
+12. Contact form on this page routes to /contact/investor
+    (the dedicated investor inquiry sub-route)
 
 ---
 
-*Uraan AI Investors Page Specification v1.0 — specs/investors-spec.md*
-*Next: specs/claude-code-prompt.md*
+*Uraan AI Investors Page Specification v1.1 — specs/investors-spec.md*
+*Updated: global market framing, unsourced figures removed,
+hero headline updated, key facts updated, opportunity cards
+rewritten, contact route updated to /contact/investor*

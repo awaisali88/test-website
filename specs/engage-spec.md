@@ -1,5 +1,5 @@
 # Uraan AI — ENGAGE Product Page Specification
-**Version 1.0 — April 2026**
+**Version 1.1 — April 2026**
 *specs/engage-spec.md*
 
 ---
@@ -14,20 +14,26 @@ or investor enough depth to fully understand what ENGAGE is, what it
 does, and why it is different — and compel them to make contact.
 
 **Critical rule:** No external links. No app URL. No documentation URL.
-No demo. Every exit from this page goes to /contact only.
+No demo. Every exit from this page goes to /contact/engage only.
+
+**Key rule on metrics:** Do NOT use specific feature counts
+(480, 13, 184) as hero or primary content. These numbers change
+continuously during development. Use capability descriptions as
+primary content. Metrics may appear as supporting detail only.
 
 **Page sections (in order):**
-1. Navigation (shared — same as homepage)
+1. Navigation (shared)
 2. Page Hero
-3. Platform at a Glance
+3. What ENGAGE Does
 4. Module Breakdown
-5. Mission Workflows
-6. AI Intelligence Layer
-7. Standards & Interoperability
-8. User Roles
-9. Key Differentiators
-10. CTA Block
-11. Footer (shared)
+5. Multi-User Command Architecture  ← NEW
+6. Mission Workflows
+7. AI Intelligence Layer
+8. Standards & Interoperability
+9. User Roles
+10. Key Differentiators
+11. CTA Block
+12. Footer (shared)
 
 ---
 
@@ -73,12 +79,13 @@ FULL NAME: "Enhanced Network for Global Awareness
 
 BODY:      "A self-contained, AI-powered C4ISR platform built
             for defense forces, border agencies, and government
-            operators. 480 features. 13 capability modules.
-            184 AI features. One unified interface."
+            operators. Complete command, control, intelligence,
+            and UAV mission management — from a single, unified
+            interface that works in any environment."
            (18px Inter 400 — rgba(255,255,255,0.7) — max 600px)
 
 CTA:       [Get in Touch →]
-           → /contact
+           → /contact/engage
            bg: #C8D8E8  text: #0F1623
            (primary accent button)
 ```
@@ -95,33 +102,80 @@ CTA:       [Get in Touch →]
 
 ---
 
-## Section 02 — Platform at a Glance
+## Section 02 — What ENGAGE Does
 
-**Component:** src/components/sections/engage/PlatformGlance.tsx
-**Type:** Stats Bar — dark band (design-spec.md §04 Type D)
-**Background:** Slate Navy `#0F1623`
-**Padding:** 64px top and bottom
+**Component:** src/components/sections/engage/WhatEngageDoes.tsx
+**Background:** White `#FFFFFF`
+**Padding:** 120px top and bottom
+
+**Job:** Describe ENGAGE's capability in plain operational language.
+No metrics table. No feature counts. Three core capability statements
+that any procurement officer or evaluator can immediately understand.
 
 **Layout:**
 ```
-[Full width — Slate Navy]
-  [5 stats — centered — max 1280px]
-[/Full width]
+[Max 1280px centered]
+  LABEL + HEADLINE + BODY  (centered — max 800px)
+  [3-column capability statements]
+    [Statement × 3]
+  [/3-column]
+[/Max 1280px]
 ```
 
-**Stats:**
+**Header (centered):**
 ```
-Stat 1:  "480+"    "Total Features"
-Stat 2:  "13"      "Capability Modules"
-Stat 3:  "184"     "AI Features"
-Stat 4:  "4"       "Mission Workflows"
-Stat 5:  "6"       "Development Phases"
+LABEL:    "The Platform"
+
+HEADLINE: "One platform.
+           Every mission."
+          (40px Space Grotesk 700 — centered)
+
+BODY:     "ENGAGE is a modular, self-contained C4ISR platform
+           that gives operators complete command, control, and
+           intelligence capability — from a single interface
+           that works in any environment, connected or not."
+          (18px Inter 400 — centered — max 680px)
 ```
 
-**Stat anatomy:** identical to homepage StatsBar component
-- 64px Space Grotesk 800, count-up on scroll entry
-- Dividers between stats: 1px rgba(255,255,255,0.1)
-- On mobile: 2×2 grid + 1 centered below
+**Capability statements (3 — equal columns):**
+
+Each statement:
+```
+[Border-top: 2px solid — accent color]
+[Padding-top: 24px]
+  [Number — 48px Space Grotesk 800 — accent color]
+  [Statement — 16px Space Grotesk 700 — #0F1623 — mt 12px]
+  [Body — 14px Inter 400 — #5A6464 — mt 8px — lh 1.6]
+```
+
+```
+STATEMENT 1 — color #4A9FD4
+Number:    "C4ISR"
+Title:     "Complete command and control"
+Body:      "From situational awareness and ORBAT
+            management to live mission execution —
+            ENGAGE covers the full command cycle
+            in a single unified interface."
+
+STATEMENT 2 — color #00E87F
+Number:    "UAV"
+Title:     "Full fleet command"
+Body:      "Plan, launch, and control unmanned aerial
+            vehicles across 30+ platforms — including
+            autonomous swarm operations and sim-to-real
+            mission execution."
+
+STATEMENT 3 — color #9B6DFF
+Number:    "AI"
+Title:     "Intelligence at every layer"
+Body:      "AI-native decision support, threat analysis,
+            and natural language query — embedded across
+            every module, not bolted on as an afterthought."
+```
+
+**Animation:**
+- Header: fadeUp stagger, centered
+- Statements: staggerContainer — fadeUp, stagger 0.12s
 
 ---
 
@@ -279,7 +333,109 @@ Capabilities:
 
 ---
 
-## Section 04 — Mission Workflows
+---
+
+## Section 04 — Multi-User Command Architecture
+
+**Component:** src/components/sections/engage/CommandArchitecture.tsx
+**Type:** Split Section (design-spec.md §04 Type B)
+**Background:** Tactical Linen `#F0F2F0`
+**Padding:** 120px top and bottom
+
+**Job:** Explain ENGAGE's multi-user, head-office-down command
+architecture. This is a key differentiator — the platform is not
+just a tool for one operator, it is a networked command system
+where HQ has full visibility of every agent and every action.
+
+**Layout:**
+```
+[Two column — 50/50 — max 1280px]
+  Left (text):
+    LABEL
+    HEADLINE
+    BODY
+    CAPABILITY LIST
+
+  Right (visual):
+    COMMAND HIERARCHY DIAGRAM
+[/Two column]
+```
+
+**Left content:**
+```
+LABEL:    "Command Architecture"
+
+HEADLINE: "Full visibility.
+           At every level."
+          (40px Space Grotesk 700)
+
+BODY:     "ENGAGE operates as a fully networked command system.
+           The head office sees everything — every agent, every
+           user, every action — in real time. Field operators
+           see only what their role permits. Every decision,
+           every movement, every mission execution is logged,
+           tracked, and available for review."
+          (16px Inter 400 — max 520px)
+
+CAPABILITY LIST (5 items — icon + title + description):
+
+  [eye]         "Real-time user tracking"
+                "Head office sees every agent and user
+                 on the system — location, status, and
+                 current activity — at all times."
+
+  [activity]    "Live mission execution visibility"
+                "Watch missions unfold in real time —
+                 UAV telemetry, unit movements, and
+                 engagement activity across all teams."
+
+  [clock]       "Full operational history"
+                "Every action taken by every user is
+                 logged with a timestamped audit trail.
+                 Nothing is unrecorded."
+
+  [shield]      "Role-based access hierarchy"
+                "From Commander to field operator —
+                 each role has precisely scoped access.
+                 Authority flows top-down, with full
+                 approval workflows."
+
+  [users]       "Multi-user simultaneous operations"
+                "Multiple operators work on the same
+                 operational picture simultaneously.
+                 Changes propagate in real time across
+                 all connected users."
+```
+
+**Right — Command Hierarchy Diagram:**
+Visual SVG diagram showing the command chain:
+
+```
+[HEAD OFFICE / COMMAND CENTER]
+        ↓ full visibility
+  [COMMANDER]  ←→  [INTELLIGENCE ANALYST]
+        ↓
+[OPERATIONS OFFICER]
+   ↙         ↘
+[UAV OPERATOR] [FIRE SUPPORT OFFICER]
+```
+
+Diagram styling:
+- Nodes: White cards, 1px #D8DCD8 border, border-radius 8px
+- Command node (HQ): Slate Navy bg, white text — largest
+- Role nodes: White bg, Slate Navy text
+- Arrows: 1px solid #C8D8E8 with arrowheads
+- "Full visibility" annotation: 11px Inter — muted — on arrow
+- Diagram animates nodes in top→bottom, stagger 0.15s
+
+**Animation:**
+- Left: slideRight 0.6s
+- Right diagram: slideLeft 0.6s, delay 0.15s
+- Each diagram node: scaleUp, stagger 0.12s top to bottom
+
+---
+
+## Section 05 — Mission Workflows
 
 **Component:** src/components/sections/engage/MissionWorkflows.tsx
 **Background:** White `#FFFFFF`
@@ -382,7 +538,7 @@ Panel switch animation: crossfade (opacity 0→1, 200ms)
 
 ---
 
-## Section 05 — AI Intelligence Layer
+## Section 06 — AI Intelligence Layer
 
 **Component:** src/components/sections/engage/AILayer.tsx
 **Type:** Split Section (design-spec.md §04 Type B)
@@ -453,7 +609,7 @@ Tiles animate in as staggerContainer, scaleUp, stagger 0.06s
 
 ---
 
-## Section 06 — Standards & Interoperability
+## Section 07 — Standards & Interoperability
 
 **Component:** src/components/sections/engage/Standards.tsx
 **Background:** White `#FFFFFF`
@@ -534,7 +690,7 @@ border-radius: 12px (on outer wrapper, not table)
 
 ---
 
-## Section 07 — User Roles
+## Section 08 — User Roles
 
 **Component:** src/components/sections/engage/UserRoles.tsx
 **Background:** Tactical Linen `#F0F2F0`
@@ -635,7 +791,7 @@ CARD 5 — FIRE SUPPORT OFFICER
 
 ---
 
-## Section 08 — Key Differentiators
+## Section 09 — Key Differentiators
 
 **Component:** src/components/sections/engage/Differentiators.tsx
 **Background:** White `#FFFFFF`
@@ -716,7 +872,7 @@ CELL 6 — border: #E84040
 
 ---
 
-## Section 09 — CTA Block
+## Section 10 — CTA Block
 
 **Component:** Reuses shared CTABlock.tsx
 **Background:** Slate Navy `#0F1623`
@@ -736,7 +892,7 @@ BODY:     "Access to the ENGAGE platform is granted following
           (16px Inter 400 — rgba(255,255,255,0.6) — centered)
 
 PRIMARY:  [Get in Touch]
-          → /contact
+          → /contact/engage
           bg: #C8D8E8  text: #0F1623
 
 SECONDARY: ← Back to Products
@@ -753,9 +909,9 @@ SECONDARY: ← Back to Products
 
 export const metadata = {
   title: 'ENGAGE Platform | Uraan AI',
-  description: 'ENGAGE is Uraan AI\'s flagship C4ISR platform —
-    480 features, 13 modules, and 184 AI capabilities for defense,
-    border management, and government operations.',
+  description: 'ENGAGE is Uraan AI\'s flagship C4ISR platform — ' +
+    'complete command, control, intelligence, and UAV mission ' +
+    'management in a single unified interface. Available globally.',
   openGraph: {
     title: 'ENGAGE — C4ISR Platform | Uraan AI',
     description: 'Full-stack C4ISR, UAV command, battle
@@ -785,12 +941,16 @@ export const metadata = {
    `1fr` mobile
 8. Interop callout: the 4 protocol badges are text-only — no logos
    (avoid any trademark issues)
-9. All "Feature count" numbers in module cards: animate count-up
-   on scroll entry using `<CountUp>` component
+9. Feature count numbers in module cards: animate count-up
+   on scroll entry using `<CountUp>` component — these are
+   supporting detail only, not hero content
 10. No external links anywhere on this page — if any CTA is found
     pointing outside uraanai.com, it is a build error
+11. All CTAs on this page route to /contact/engage — not /contact
 
 ---
 
-*Uraan AI ENGAGE Product Page Specification v1.0 — specs/engage-spec.md*
-*Next: specs/investors-spec.md*
+*Uraan AI ENGAGE Product Page Specification v1.1 — specs/engage-spec.md*
+*Updated: multi-user command section added, hero metrics removed,
+platform at a glance replaced with capability narrative, contact
+URLs updated to /contact/engage*
