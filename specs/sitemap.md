@@ -1,5 +1,5 @@
 # Uraan AI — Website Sitemap
-**Version 2.0 — April 2026**
+**Version 2.1 — April 2026**
 *specs/sitemap.md*
 
 ---
@@ -205,10 +205,19 @@ with third-party systems. Plug and play in all configurations.
    f. Custom Hardware Development
       (any hardware a mission requires — we will build it)
 4. Interoperability Section
-   - Integrates with ENGAGE platform natively
-   - Integrates with third-party defense software
+   - Integrates with ENGAGE platform natively (full-stack)
+   - Ships with standard open protocols for baseline
+     interoperability (MAVLink, CoT, STANAG etc.)
+   - Deep integration with third-party systems available
+     under commercial agreement — Uraan AI controls the
+     depth of integration on a contract-by-contract basis
    - Compatible with allied and legacy hardware systems
-   - Open integration — no proprietary lock-in
+     at the protocol level by default
+   Integration policy statement (displayed on page):
+   "Uraan AI hardware ships with standard open protocols
+    for baseline interoperability. Deep integration with
+    third-party systems is available under commercial
+    agreement."
 5. "If your mission requires hardware we haven't built yet,
     we will build it." — Custom development CTA
 6. CTA → /contact
@@ -538,13 +547,6 @@ Robots (/investors): noindex, nofollow
 
 ---
 
-*Uraan AI Website Sitemap v2.0 — specs/sitemap.md*
-*Spec files requiring update after this sitemap:*
-*  homepage-spec.md → v2.0 (homepage restructure)*
-*  engage-spec.md   → v1.1 (add multi-user section, remove hero metrics)*
-*  investors-spec.md → v1.1 (global market framing, remove specific figures)*
-*New spec files to generate:*
-*  hardware-spec.md (new page)*
-*  research-spec.md (new page)*
----
-
+*Uraan AI Website Sitemap v2.1 — specs/sitemap.md*
+*Updated: Hardware integration policy clarified — controlled openness,*
+*baseline protocols open, deep integration by commercial agreement.*
