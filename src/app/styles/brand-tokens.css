@@ -8,7 +8,8 @@
  */
 
 /* ── Google Fonts ───────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap');
+/* Fonts loaded at runtime via Google Fonts CDN.
+   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap'); */
 
 /* ── Global Tokens (mode-independent) ──────── */
 :root {

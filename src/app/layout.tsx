@@ -1,46 +1,50 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import "./styles/brand-tokens.css";
-import "./globals.css";
+import { Nav } from '@/components/layout/Nav'
+import { Footer } from '@/components/layout/Footer'
+import './styles/brand-tokens.css'
+import './globals.css'
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: "Uraan AI",
-  description: "Command the Uncharted.",
-};
+  title: {
+    default: 'Uraan AI — Command the Uncharted',
+    template: '%s | Uraan AI',
+  },
+  description:
+    'Uraan AI is a vertically integrated defense and intelligence technology company — building C4ISR systems, UAV platforms, and hardware entirely in-house for global deployment.',
+  openGraph: {
+    title: 'Uraan AI — Command the Uncharted',
+    description: "South Asia's sovereign defense technology company.",
+    url: 'https://uraanai.com',
+    siteName: 'Uraan AI',
+    images: [{ url: '/brand/og-image.png', width: 1200, height: 630 }],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Uraan AI — Command the Uncharted',
+    images: ['/brand/og-image.png'],
+  },
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light">
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+        className="marketing-site antialiased"
+        style={{
+          backgroundColor: '#F0F2F0',
+          fontFamily: "'Inter', system-ui, sans-serif",
+        }}
       >
+        <Nav />
         {children}
+        <Footer />
       </body>
     </html>
-  );
+  )
 }
